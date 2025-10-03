@@ -1,0 +1,15 @@
+{
+  "com.example.pickandplace": {
+    "neumaticoTitle": "Pick & Place - Pneumatic Gripper JGP-100",
+    "neumaticoButton": "Run Program (JGP-100)",
+
+    "changegripperTitle": "Change Gripper Pose",
+    "changegripperButton": "Change Gripper",
+
+    "magneticoTitle": "Pick & Place - Magnetic Gripper EMH-DP",
+    "magneticoButton": "Run Program (EMH-DP)",
+
+    "stopQuick": "Stop (Quick)",
+    "stopSlow": "Stop (Slow)"
+  }
+}

@@ -1,0 +1,9 @@
+{
+    "name": "Pick&Place",
+    "packageName": "com.example.pickandplace",
+    "version": "1.0.0",
+    "sdkVersion": "3",
+    "icon": "assets/images/icon.png",
+    "drscModulePackageFile": "drsc_com.example.pickandplace.dm",
+    "drcfModulePackageFile": ""
+}

@@ -1,0 +1,100 @@
+###############################################################
+# Pick and Place Program for Doosan Robot
+# Developed by Mario Padilla
+###############################################################
+
+#Pick and Place 1 poses
+Global_app_p1 = posj([-39.37,-9.84,129.45,-0.15, 59.48,6.24])
+Global_p1 = posx([320.378, -219.488, 51.214, 134.47, 0.91, -179.97], ori_type=DR_ELR_ZYX)
+Global_ret_p1= posx([318.784,-217.779,253.000,134.47,0.92,-179.97], ori_type=DR_ELR_ZYX)
+Global_app_pl1= posj([-2.45,-4.51,124.00,-0.79,59.82,43.78])
+Global_pl1= posx([443.959,10.311,62.000,134.16,0.97,-179.98], ori_type=DR_ELR_ZYX)
+Global_ret_pl1= posx([441.642,12.790,259.430,134.16,0.97,-179.98], ori_type=DR_ELR_ZYX)
+
+#Pick and Place 2 poses
+Global_app_p2 = posj([-25.64,8.42,111.27,0.00,60.32,19.86])
+Global_p2 = posx([534.541,-218.331,53.000,134.50,0.00,-180], ori_type=DR_ELR_ZYX)
+Global_ret_p2= posx([534.540,-218.330,253.000,134.50,0.00,-180.00], ori_type=DR_ELR_ZYX)
+Global_app_pl2= posj([-39.37,-9.84,129.45,-0.15,59.48,6.24])
+Global_pl2= posx([320.379,-219.489,53.000,134.47,0.91,-179.97], ori_type=DR_ELR_ZYX)
+Global_ret_pl2= posx([318.784,-217.779,253.000,134.47,0.92,-179.97], ori_type=DR_ELR_ZYX)
+
+#Pick and Place 3 poses
+Global_app_p3 = posj([-2.45,-4.51,124.00,-0.79,59.82,43.78])
+Global_p3 = posx([443.960,10.311,59.460,134.16,0.97,-179.98], ori_type=DR_ELR_ZYX)
+Global_ret_p3= posx([441.641,12.790,259.429,134.16,0.97,-179.98], ori_type=DR_ELR_ZYX)
+Global_app_pl3= posj([-25.64,8.42,111.27,0.00,60.32,19.86])
+Global_pl3= posx([534.542,-218.331,53.000,134.50,0.00,180.00], ori_type=DR_ELR_ZYX)
+Global_ret_pl3= posx([534.539,-218.330,253.000,134.50,0.00,-180.00], ori_type=DR_ELR_ZYX)
+
+class PickPlacer:
+    def __init__(self, vel_j=30, acc_j=60, vel_l=100, acc_l=200, DO1=5, DO2=6):
+        self.vel_j = vel_j
+        self.acc_j = acc_j
+        self.vel_l = vel_l
+        self.acc_l = acc_l
+        self.DO1 = DO1
+        self.DO2 = DO2
+
+    # Gripper functions
+    def open_gripper(self):
+        set_digital_output(self.DO2, ON)
+        wait(1)
+        set_digital_output(self.DO2, OFF)
+        
+
+    def close_gripper(self):
+        set_digital_output(self.DO1, ON)
+        wait(0.5)
+        set_digital_output(self.DO1, OFF)
+        
+
+    # Pick and place blocks
+    def pick(self, app_pick, pick_pose, ret_pick):
+        movej(app_pick, v=self.vel_j, a=self.acc_j, r=10)
+        movel(pick_pose, v=self.vel_l, a=self.acc_l)
+        wait(0.5)
+        self.close_gripper()
+        movel(ret_pick, v=self.vel_l, a=self.acc_l)
+        wait(0.5)
+
+    def place(self, app_place, place_pose, ret_place):
+        movej(app_place, v=self.vel_j, a=self.acc_j, r=10)
+        movel(place_pose, v=self.vel_l, a=self.acc_l)
+        wait(0.5)
+        self.open_gripper()
+        movel(ret_place, v=self.vel_l, a=self.acc_l)
+        wait(0.5)
+
+    # Unified pick & place
+    def pick_place(self, app_pick, pick_pose, ret_pick, app_place, place_pose, ret_place):
+        self.pick(app_pick, pick_pose, ret_pick)
+        self.place(app_place, place_pose, ret_place)
+
+
+# Main function
+def main():
+    set_digital_output(5, val =OFF)
+    set_digital_output(6, val =OFF) 
+    set_tool("QC_M_SP")
+    set_tcp("EMH_DP")
+    piece = PickPlacer()
+
+    sequences = [
+        (Global_app_p1, Global_p1, Global_ret_p1, Global_app_pl1, Global_pl1, Global_ret_pl1),
+
+        (Global_app_p2, Global_p2, Global_ret_p2, Global_app_pl2, Global_pl2, Global_ret_pl2),
+
+        (Global_app_p3, Global_p3, Global_ret_p3, Global_app_pl3, Global_pl3, Global_ret_pl3),
+        
+        (Global_app_p2, Global_p2, Global_ret_p2, Global_app_pl1, Global_pl1, Global_ret_pl1),
+        
+        (Global_app_p1, Global_p1, Global_ret_p1, Global_app_pl3, Global_pl3, Global_ret_pl3),
+        
+        (Global_app_p3, Global_p3, Global_ret_p3, Global_app_pl2, Global_pl2, Global_ret_pl2)
+    ]
+
+    for (ap, pk, rp, apl, pl, rpl) in sequences:
+        piece.pick_place(ap, pk, rp, apl, pl, rpl)
+
+main()

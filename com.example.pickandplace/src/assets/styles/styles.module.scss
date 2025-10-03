@@ -1,0 +1,96 @@
+/* Contenedor principal */
+.mainContainer {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #f7f9fc;
+}
+
+/* Stack centrado */
+.programStack {
+  width: min(760px, 92vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  padding: 40px 16px;
+  flex: 1 0 auto;
+}
+
+/* Cada bloque */
+.programBlock {
+  background: #fff;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Títulos */
+.programTitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1e3a8a;
+  text-align: center;
+}
+
+/* Fila de botones */
+.row {
+  display: flex;
+  gap: 16px;
+}
+
+/* Botones principales */
+.programButtonJGP {
+  font-size: 20px !important;
+  background-color: #2563eb !important;
+  color: #fff !important;
+  border-radius: 8px !important;
+  padding: 18px 36px !important;
+}
+
+.programButtonEMH {
+  font-size: 20px !important;
+  background-color: #2563eb !important;
+  color: #fff !important;
+  border-radius: 8px !important;
+  padding: 18px 36px !important;
+}
+
+.programButtonCG {
+  font-size: 20px !important;
+  background-color: #059669 !important;
+  color: #fff !important;
+  border-radius: 8px !important;
+  padding: 18px 36px !important;
+}
+
+/* Botones de Stop */
+.stopButton {
+  font-size: 18px !important;
+  background-color: #ef4444 !important;
+  color: #fff !important;
+  border-radius: 8px !important;
+  padding: 18px 24px !important;
+}
+
+.stopButtonAlt {
+  font-size: 18px !important;
+  background-color: #f59e0b !important;
+  color: #fff !important;
+  border-radius: 8px !important;
+  padding: 18px 24px !important;
+}
+
+/* Footer */
+.footer {
+  margin-top: 30px;
+  font-size: 14px;
+  color: #6b7280;
+  text-align: center;
+  font-style: italic;
+}
